@@ -1,0 +1,12 @@
+[
+  {"company": "LIC", "basePremium": 3500},
+  {"company": "Star Health", "basePremium": 3600},
+  {"company": "HDFC ERGO", "basePremium": 3900},
+  {"company": "ICICI Lombard", "basePremium": 4100},
+  {"company": "Care Health", "basePremium": 3700},
+  {"company": "Niva Bupa", "basePremium": 4000},
+  {"company": "Bajaj Allianz", "basePremium": 3800},
+  {"company": "SBI General", "basePremium": 3650},
+  {"company": "Reliance General", "basePremium": 3950},
+  {"company": "ManipalCigna", "basePremium": 3850}
+]

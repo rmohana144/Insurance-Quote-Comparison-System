@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plans>
+  <plan><company>LIC</company><planType>Health Insurance</planType><coverage>500000</coverage><basePremium>3500</basePremium></plan>
+  <plan><company>Star Health</company><planType>Health Insurance</planType><coverage>500000</coverage><basePremium>3600</basePremium></plan>
+  <plan><company>HDFC ERGO</company><planType>Health Insurance</planType><coverage>700000</coverage><basePremium>3900</basePremium></plan>
+  <plan><company>ICICI Lombard</company><planType>Health Insurance</planType><coverage>1000000</coverage><basePremium>4100</basePremium></plan>
+  <plan><company>Care Health</company><planType>Health Insurance</planType><coverage>700000</coverage><basePremium>3700</basePremium></plan>
+</plans>
