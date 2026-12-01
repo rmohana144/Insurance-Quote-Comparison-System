@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="insuranceApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsureCompare | Quote Comparison</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body ng-controller="quoteFormController">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">IC</span><span>Insure<span class="brand-accent">Compare</span></span></a>
+    <span class="header-tag">INSURANCE QUOTE COMPARISON ENGINE</span>
+  </header>
+
+  <main class="hero-wrap">
+    <section class="hero-copy">
+      <div class="eyebrow"><span class="pulse-dot"></span> SMARTER COVERAGE. CLEARER CHOICES.</div>
+      <h1>Compare insurance.<br><span class="gradient-text">Choose with confidence.</span></h1>
+      <p class="hero-description">Enter a few details to compare estimated premiums from multiple insurance providers in one place.</p>
+      <div class="feature-row">
+        <div class="feature"><span class="feature-icon">01</span><span>One simple form</span></div>
+        <div class="feature"><span class="feature-icon">02</span><span>Multiple estimates</span></div>
+        <div class="feature"><span class="feature-icon">03</span><span>Clear comparison</span></div>
+      </div>
+    </section>
+
+    <section class="quote-card">
+      <div class="card-topline"><span class="card-kicker">GET STARTED</span><span class="secure-label">● DEMO CALCULATOR</span></div>
+      <h2>Find your quote</h2>
+      <p class="card-subtitle">Tell us what coverage you are looking for.</p>
+
+      <form id="quoteForm" novalidate ng-submit="compareQuotes()">
+        <label for="age">Your age</label>
+        <div class="input-wrap"><span class="input-symbol">⌁</span>
+          <input type="number" id="age" name="age" min="18" max="100" ng-model="age" placeholder="Enter age (18–100)" required>
+        </div>
+        <small class="field-hint">Enter an age between 18 and 100.</small>
+
+        <label for="coverage">Coverage amount</label>
+        <div class="input-wrap"><span class="input-symbol">₹</span>
+          <select id="coverage" name="coverage" ng-model="coverage" required title="Choose the total insurance coverage amount.">
+            <option value="">Select coverage amount</option>
+            <option value="300000">Rs. 3,00,000</option>
+            <option value="500000">Rs. 5,00,000</option>
+            <option value="700000">Rs. 7,00,000</option>
+            <option value="1000000">Rs. 10,00,000</option>
+            <option value="1500000">Rs. 15,00,000</option>
+            <option value="2000000">Rs. 20,00,000</option>
+          </select>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="primary-button" type="submit" ng-disabled="loading">
+          <span ng-if="!loading">Compare quotes <span aria-hidden="true">→</span></span>
+          <span ng-if="loading">Preparing comparison...</span>
+        </button>
+      </form>
+      <p class="disclaimer">Illustrative academic demo only. These are not live insurer quotations.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>InsureCompare · Academic project</span><a href="plans.html">View sample plan data →</a></footer>
+  <script src="app.js"></script>
+  <script src="validate.js"></script>
+</body>
+</html>

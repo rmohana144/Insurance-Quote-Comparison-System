@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="resultsApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Results | InsureCompare</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="resultsController">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">IC</span><span>Insure<span class="brand-accent">Compare</span></span></a>
+    <a class="text-link" href="index.html">← New comparison</a>
+  </header>
+
+  <main class="results-shell">
+    <div class="results-heading">
+      <div><div class="eyebrow"><span class="pulse-dot"></span> YOUR COMPARISON</div>
+        <h1>Quote <span class="gradient-text">overview</span></h1>
+        <p class="hero-description">Estimated premiums based on the details you entered.</p>
+      </div>
+      <div class="estimate-tag">ILLUSTRATIVE ESTIMATES</div>
+    </div>
+
+    <section class="summary-grid">
+      <div class="summary-card"><span class="summary-label">YOUR AGE</span><strong>{{age || "—"}}</strong><small>Years</small></div>
+      <div class="summary-card"><span class="summary-label">COVERAGE SELECTED</span><strong>{{formatRupees(coverage)}}</strong><small>Sum insured</small></div>
+      <div class="summary-card"><span class="summary-label">PROVIDERS COMPARED</span><strong>{{quotes.length}}</strong><small>Sample providers</small></div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-heading"><div><h2>Provider comparison</h2><p>Compare estimated annual premiums side by side.</p></div>
+        <input class="search-input" type="search" ng-model="searchText" placeholder="Search provider...">
+      </div>
+
+      <div class="loading-state" ng-if="loading">Calculating your comparison...</div>
+      <div class="error-state" ng-if="error">{{error}}</div>
+
+      <div class="table-scroll" ng-if="!loading && !error">
+        <table class="comparison-table">
+          <thead><tr><th>INSURANCE PROVIDER</th><th>COVERAGE</th><th>ESTIMATED ANNUAL PREMIUM</th><th>COMPARISON</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="quote in quotes | filter:searchText | orderBy:'premium' track by quote.company">
+              <td><div class="provider-cell"><span class="provider-avatar" ng-class="'provider-' + $index">{{quote.shortName}}</span><span class="provider-name">{{quote.company}}</span></div></td>
+              <td>{{formatRupees(quote.coverage)}}</td>
+              <td class="premium-cell">{{formatRupees(quote.premium)}}</td>
+              <td><span class="best-badge" ng-if="quote.best">LOWEST ESTIMATE</span><span class="standard-label" ng-if="!quote.best">Estimate</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">* Premiums are generated using sample base-premium data and illustrative rules for this academic project. They are not actual quotes, policy offers, or recommendations from the named companies.</p>
+    </section>
+
+    <div class="results-actions"><a class="primary-button button-link" href="index.html">Run another comparison <span>→</span></a><button class="secondary-button" onclick="window.print()">Print results</button></div>
+  </main>
+  <footer class="site-footer"><span>InsureCompare · Academic project</span><a href="plans.html">View XML / XSLT plan display →</a></footer>
+
+  <script src="results.js"></script>
+</body>
+</html>
